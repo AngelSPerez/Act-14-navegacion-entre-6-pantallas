@@ -1,52 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-//RUTAS NOMBRADAS
-import 'screens/welcome_screen.dart';
-import 'screens/login_screen.dart';
-import 'screens/register_screen.dart';
-import 'screens/recipes_screen.dart';
+import 'pantallas/carga_pantalla.dart';
+import 'pantallas/bienvenida_pantalla.dart';
+import 'pantallas/registro_pantalla.dart';
+import 'pantallas/lista_pantalla.dart';
+import 'pantallas/detalle_pantalla.dart';
+import 'pantallas/perfil_pantalla.dart';
 
 void main() {
-  runApp(const RecipeReviveApp());
+  runApp(const RecipeReciveApp());
 }
 
-//RUTAS NOMBRADAS
-class RecipeReviveApp extends StatelessWidget {
-  const RecipeReviveApp({super.key});
+class RecipeReciveApp extends StatelessWidget {
+  const RecipeReciveApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final router = GoRouter(
-      initialLocation: '/',
-      routes: <RouteBase>[
-        GoRoute(
-          path: '/',
-          builder: (BuildContext context, GoRouterState state) =>
-              const WelcomeScreen(),
-        ),
-        GoRoute(
-          path: '/login',
-          builder: (BuildContext context, GoRouterState state) =>
-              const LoginScreen(),
-        ),
-        GoRoute(
-          path: '/register',
-          builder: (BuildContext acontext, GoRouterState state) =>
-              const RegisterScreen(),
-        ),
-        GoRoute(
-          path: '/recipes',
-          builder: (BuildContext context, GoRouterState state) =>
-              const RecipesScreen(),
-        ),
-      ],
-    );
-
-    return MaterialApp.router(
-      title: 'Recipe Revive',
+    return MaterialApp(
+      title: 'RecipeRecive',
       debugShowCheckedModeBanner: false,
-      routerConfig: router,
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const SplashScreen(),
+        '/welcome': (context) => const WelcomeScreen(),
+        '/register': (context) => const RegisterScreen(),
+        '/recipes': (context) => const RecipesListScreen(),
+        '/recipe-detail': (context) => const RecipeDetailScreen(),
+        '/profile': (context) => const ProfileScreen(),
+      },
     );
   }
 }
