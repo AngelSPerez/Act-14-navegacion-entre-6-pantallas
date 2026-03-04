@@ -20,12 +20,12 @@ class RecipeReciveApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       routes: {
-        '/': (context) => const SplashScreen(),
-        '/welcome': (context) => const WelcomeScreen(),
-        '/register': (context) => const RegisterScreen(),
-        '/recipes': (context) => const RecipesListScreen(),
-        '/recipe-detail': (context) => const RecipeDetailScreen(),
-        '/profile': (context) => const ProfileScreen(),
+        '/': (context) => const Carga(),
+        '/bienvenida': (context) => const Bienvenida(),
+        '/registro': (context) => const Registro(),
+        '/lista': (context) => const ListaPantalla(),
+        '/detalle': (context) => const DetallePantalla(),
+        '/perfil': (context) => const Perfil(),
       },
     );
   }
